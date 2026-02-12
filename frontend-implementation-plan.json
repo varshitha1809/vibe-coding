@@ -1,0 +1,412 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "PhysiVision AI (Frontend): Physics problem parsing UI + interactive simulations, charts, and explanations",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a cohesive modern UI shell (non-blue/purple palette) with consistent typography, spacing, and layout across the app.",
+      "acceptanceCriteria": [
+        "App has a consistent theme (colors, type scale, spacing) applied to navigation, forms, cards, charts, and simulation canvas container",
+        "Theme is implemented using Tailwind utilities (and Shadcn components where appropriate) and is consistent across routes/views"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define app-wide theme tokens (CSS variables used by Tailwind/shadcn theme), typography scale, spacing defaults, and base element styles to ensure a coherent non-blue/purple palette across all screens."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust/extend Tailwind theme tokens (e.g., chart colors, radius, shadows) to match the PhysiVision AI palette and ensure consistent styling across cards, charts, and canvas containers."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell layout (header + content panels) and compose shadcn-ui components (e.g., Card, Button, Tabs, Accordion) for consistent structure. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Ensure the document metadata and title align with PhysiVision AI and prepare for wiring favicon/app icon from generated assets."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement the core UX flow: problem input, parse action, and results panel showing structured JSON and detected scenario type.",
+      "acceptanceCriteria": [
+        "User can paste/type a word problem and submit it",
+        "UI displays parsed structured JSON and the selected/detected scenario type",
+        "If parsing fails, UI shows a clear error message and retains the user’s original input"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "operation": "create",
+          "description": "Implement the input textarea, parse button, and inline validation/help copy using shadcn-ui form primitives (compose-only). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/parser/ParseResultsPanel.tsx",
+          "operation": "create",
+          "description": "Render the parsed structured JSON in a readable viewer (formatted code block) and show the detected scenario type (Projectile / SUVAT / Newton) with clear empty/error states using shadcn-ui Card/Badge. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the input panel and results panel into the main layout so the parse flow is usable from the primary screen and remains consistent with the app shell styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Wire frontend parsing to the backend parser using React Query with resilient session state and friendly error handling.",
+      "acceptanceCriteria": [
+        "Parsing action uses React Query mutation and shows loading and error states",
+        "Last successful parse result remains visible while a new parse is running",
+        "Network/parsing errors are rendered in a user-friendly way and include details from the backend error payload"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/backendClient.ts",
+          "operation": "create",
+          "description": "Add a thin client wrapper that calls the backend parsePhysicsProblem function (typed via frontend/src/backend.d.ts). Use core-infrastructure connection configuration to obtain the canister actor. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useParsePhysicsProblem.ts",
+          "operation": "create",
+          "description": "Implement a React Query mutation hook that submits the problem text, preserves the last successful result while loading, and surfaces backend error payload details for UI rendering."
+        },
+        {
+          "path": "frontend/src/hooks/useSessionState.ts",
+          "operation": "create",
+          "description": "Create a small hook to persist and restore within-session UI state (input text, last successful parse result, selected scenario, parameters) using sessionStorage."
+        },
+        {
+          "path": "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "operation": "modify",
+          "description": "Connect the parse button to the React Query mutation hook; show loading state and disable appropriately; retain original input on failure; display friendly error message with backend-provided details."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Cache and rehydrate the latest parse result and input within the session (via useSessionState), ensuring last successful results remain visible during new parses."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement an interactive 2D projectile motion simulation renderer on HTML5 Canvas with play/pause/reset and time scrubbing.",
+      "acceptanceCriteria": [
+        "Projectile simulation renders on Canvas with a visible moving object and trajectory path",
+        "User can play/pause/reset and scrub time; rendering updates accordingly",
+        "Simulation uses parameters from parsed JSON (e.g., initial speed, angle, gravity, start height) and updates when parameters change"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/simulations/shared/useAnimationClock.ts",
+          "operation": "create",
+          "description": "Implement a reusable animation clock (requestAnimationFrame-based) supporting play/pause/reset and explicit time scrubbing, designed to avoid unnecessary re-renders during animation."
+        },
+        {
+          "path": "frontend/src/simulations/projectile/projectileMath.ts",
+          "operation": "create",
+          "description": "Implement deterministic projectile kinematics helpers (position/velocity/acceleration vs time, time-of-flight, range) driven by normalized parameters from parsed JSON or user-edited parameters."
+        },
+        {
+          "path": "frontend/src/simulations/projectile/ProjectileCanvas.tsx",
+          "operation": "create",
+          "description": "Render a 2D projectile simulation on HTML5 Canvas: axes/ground, moving body, and trajectory path; respond to play/pause/reset/scrub and parameter changes."
+        },
+        {
+          "path": "frontend/src/simulations/projectile/ProjectileControls.tsx",
+          "operation": "create",
+          "description": "Provide play/pause/reset buttons and a time scrubber control (slider + numeric readout) using shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/simulations/SimulationPanel.tsx",
+          "operation": "create",
+          "description": "Create a scenario-aware simulation panel that selects and renders the correct canvas+controls for Projectile/SUVAT/Newton without page reload, and consumes the same normalized parameter state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the SimulationPanel into the main layout and switch it based on the detected/selected scenario type from parse results."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement interactive 2D simulations for SUVAT (1D constant acceleration) and Newton (1D block with applied force and optional friction) using the same normalized schema.",
+      "acceptanceCriteria": [
+        "SUVAT view shows 1D motion on Canvas with position indicator over time and controls for relevant parameters",
+        "Newton’s laws view shows 1D block motion on Canvas and derives acceleration from forces (including friction when provided)",
+        "Switching between scenario types changes the simulation panel appropriately without page reload"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/simulations/suvat/suvatMath.ts",
+          "operation": "create",
+          "description": "Implement deterministic 1D constant-acceleration motion helpers (s(t), v(t), a(t)) supporting typical SUVAT parameterizations and derived values for charts/explanations."
+        },
+        {
+          "path": "frontend/src/simulations/suvat/SuvatCanvas.tsx",
+          "operation": "create",
+          "description": "Render a 1D motion visualization on Canvas (track + position indicator) driven by the shared animation clock and current SUVAT parameters."
+        },
+        {
+          "path": "frontend/src/simulations/newton/newtonMath.ts",
+          "operation": "create",
+          "description": "Implement deterministic Newton’s laws helpers for 1D block motion: compute net force, friction (when coefficient provided), acceleration, and kinematics over time."
+        },
+        {
+          "path": "frontend/src/simulations/newton/NewtonCanvas.tsx",
+          "operation": "create",
+          "description": "Render a 1D block-on-surface simulation on Canvas (surface + block + direction cues) driven by computed acceleration and the shared animation clock."
+        },
+        {
+          "path": "frontend/src/features/simulations/SimulationPanel.tsx",
+          "operation": "modify",
+          "description": "Add scenario switching logic to render SuvatCanvas and NewtonCanvas alongside ProjectileCanvas, ensuring switching is instantaneous and does not trigger a full page reload."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add real-time parameter sliders/inputs per scenario and update simulation and computed outputs live.",
+      "acceptanceCriteria": [
+        "Each scenario presents a parameter panel with sliders/number inputs",
+        "Changing a control updates the simulation immediately (or on next animation frame)",
+        "Controls show units and reasonable min/max/step defaults"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/state/scenarioParameters.ts",
+          "operation": "create",
+          "description": "Define normalized parameter models and defaults per scenario (projectile/suvat/newton), including units and UI min/max/step guidance, initialized from parse results where available."
+        },
+        {
+          "path": "frontend/src/features/parameters/ParameterPanel.tsx",
+          "operation": "create",
+          "description": "Create a scenario-aware parameter panel rendering appropriate sliders/number inputs with units using shadcn-ui (compose-only). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/parameters/parameterBindings.ts",
+          "operation": "create",
+          "description": "Implement binding helpers to map parsed backend fields (from ParsingResult/PhysicsModel) into normalized scenario parameters and back into computed simulation/graph inputs."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add shared parameter state for the active scenario; initialize from parse results; ensure changes immediately propagate to SimulationPanel, ChartsPanel, and ExplanationPanel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Render synchronized position/velocity/acceleration charts over time with Chart.js and a marker for current simulation time.",
+      "acceptanceCriteria": [
+        "Charts for x(t)/y(t) (when applicable), v(t), and a(t) render for the selected scenario",
+        "Charts update when parameters change and reflect the same time range as the simulation",
+        "A visible cursor/marker indicates the current simulation time on the graphs (or the UI clearly shows current t and the plotted point)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/charts/chartMath.ts",
+          "operation": "create",
+          "description": "Generate time-series datasets for x(t)/y(t), v(t), and a(t) for each scenario using the same math helpers as the simulations, ensuring consistent time range and sampling."
+        },
+        {
+          "path": "frontend/src/features/charts/ChartsPanel.tsx",
+          "operation": "create",
+          "description": "Implement a scenario-aware chart panel using Chart.js that updates on parameter changes and shows a visible current-time marker synchronized to the simulation clock. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/simulations/SimulationPanel.tsx",
+          "operation": "modify",
+          "description": "Expose or share the current simulation time (t) with ChartsPanel so the chart marker stays synchronized with play/pause/scrub."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ChartsPanel into the main layout and connect it to active scenario, parameter state, and the shared simulation clock time."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add a step-by-step explanation panel with equations and substituted values that stays consistent with current parameters.",
+      "acceptanceCriteria": [
+        "Explanation panel shows numbered steps with equations and substituted values",
+        "Displayed computed results match the simulation/graph outputs for the same parameters",
+        "When parameters change, the explanation updates accordingly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/explanations/explanationBuilders.ts",
+          "operation": "create",
+          "description": "Implement deterministic explanation builders per scenario (projectile, suvat, newton) that output numbered English steps with equations, substituted values, and final results, using the same computed values as simulations/charts."
+        },
+        {
+          "path": "frontend/src/features/explanations/ExplanationPanel.tsx",
+          "operation": "create",
+          "description": "Render explanation steps with clear formatting (equations + substitutions + results) using shadcn-ui typography/Card/Accordion for readability. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ExplanationPanel into the main layout and ensure it re-computes when parameters or scenario change, matching simulation and chart outputs."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add deterministic “What-if” input to apply quick parameter modifications and re-run outputs.",
+      "acceptanceCriteria": [
+        "User can enter a short what-if statement and apply it",
+        "Supported patterns (documented in UI/help) update the correct parameter(s) and re-run simulation/graphs/explanations",
+        "If the what-if input cannot be interpreted, UI shows a clear message and does not change parameters"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/whatIf/whatIfPatterns.ts",
+          "operation": "create",
+          "description": "Implement deterministic, regex/pattern-based interpretation for parameter changes (e.g., increase angle to X°, double mass, set friction coefficient) with scenario-specific supported commands and validation."
+        },
+        {
+          "path": "frontend/src/features/whatIf/WhatIfPanel.tsx",
+          "operation": "create",
+          "description": "Add a compact What-if input + apply button and a small help section listing supported patterns using shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire WhatIfPanel to update the normalized parameter state; ensure invalid what-if statements show a clear message and do not change parameters; trigger re-computation of simulation/charts/explanations automatically."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Use Framer Motion for polished transitions and panel animations without harming simulation performance.",
+      "acceptanceCriteria": [
+        "Key panels animate smoothly on open/close and scenario switches",
+        "Animations do not block interaction and do not cause noticeable frame drops during simulation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AnimatedPanel.tsx",
+          "operation": "create",
+          "description": "Create reusable Framer Motion wrappers for expanding/collapsing panels and scenario transitions; keep animations lightweight and isolated from the canvas render loop. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply AnimatedPanel to parameters/explanations sections and scenario switches; ensure animations do not re-render the Canvas on every frame (separate animation state from simulation rendering)."
+        },
+        {
+          "path": "frontend/src/features/parameters/ParameterPanel.tsx",
+          "operation": "modify",
+          "description": "Wrap parameter panel open/close with Framer Motion animations and ensure controls remain responsive during simulation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/explanations/ExplanationPanel.tsx",
+          "operation": "modify",
+          "description": "Animate explanation panel open/close and step list transitions with Framer Motion while keeping layout stable. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Provide clickable sample problems (≥2 per scenario) as presets in the UI and include them in documentation.",
+      "acceptanceCriteria": [
+        "UI includes preset buttons that populate the input box and run parsing",
+        "At least 6 presets exist (≥2 projectile, ≥2 SUVAT, ≥2 Newton)",
+        "Same samples are listed in the README with expected scenario type"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/sampleProblems.ts",
+          "operation": "create",
+          "description": "Define at least 6 curated sample word problems (≥2 per scenario) with labels and expected scenario type for use in the UI and documentation."
+        },
+        {
+          "path": "frontend/src/features/parser/SamplePresets.tsx",
+          "operation": "create",
+          "description": "Render clickable preset buttons (grouped by scenario) that populate the input and trigger parsing using shadcn-ui Button/Badge components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "operation": "modify",
+          "description": "Wire SamplePresets into the input experience so selecting a preset both fills the textarea and runs parsing."
+        },
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Add a 'Sample Problems' section listing the same presets and their expected scenario type, matching the UI list."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add project documentation covering setup, local development, config notes, and parser schema description with examples.",
+      "acceptanceCriteria": [
+        "README explains how to start the project locally using the existing template tooling",
+        "README documents the parser response schema with example payloads for each scenario type",
+        "README includes troubleshooting notes for common issues (e.g., canister build/deploy, frontend dev server)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/README.md",
+          "operation": "create",
+          "description": "Create frontend-scoped project documentation: local setup and dev steps (per template), configuration notes, troubleshooting, and a clear description of the parser response schema with example payloads for Projectile/SUVAT/Newton derived from backend.d.ts types."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add generated brand assets (logo, icon, hero banner) and wire them into header and favicon/app icon.",
+      "acceptanceCriteria": [
+        "App uses the generated logo in the header and the icon as favicon/app icon",
+        "Assets are stored in frontend/public/assets/generated and loaded as static files (not served from backend)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/physivision-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at the exact required path so it can be loaded as a static file by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/physivision-icon.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated app icon asset at the exact required path so it can be used for favicon/app icon."
+        },
+        {
+          "path": "frontend/public/assets/generated/physivision-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero banner asset at the exact required path so it can be used as a static illustration in the UI."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Wire the favicon/app icon to frontend/public/assets/generated/physivision-icon.dim_256x256.png via static references."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create an app header that displays the logo from frontend/public/assets/generated/physivision-logo.dim_512x512.png and consistent navigation/actions using shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/HeroBanner.tsx",
+          "operation": "create",
+          "description": "Create a simple hero section that references frontend/public/assets/generated/physivision-hero.dim_1600x600.png and presents the app purpose without adding new routes. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Header and HeroBanner into the main layout so brand assets are visible and consistently styled across the app."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T16:24:29.590Z",
+  "summary": "Diff adds a new Motoko backend actor stub, a full React frontend shell with input/results/simulation/parameters/charts/explanations/what-if panels, sessionStorage persistence, and generated-brand-asset usage in the header/hero. However, several key requirements are either not evidenced (README) or appear implemented with different tech than requested (Recharts instead of Chart.js; local parser instead of React Query + backend wiring; no Framer Motion evidence; favicon/app icon wiring not evidenced).",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Wire the frontend to the backend parser using React Query (mutation, loading/error states, cache latest result, resilient across refreshes within the session).",
+      "reason": "The App uses a local synchronous parser (parsePhysicsProblemClient) with a simulated setTimeout loading state, and no React Query mutation for parsing is shown. There is a React Query-based useActor hook, but it is not used to submit parse requests in the shown code.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/parser/ProblemInputPanel.tsx",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Display graphs using Chart.js synchronized with the simulation timeline, including a visible time cursor/marker.",
+      "reason": "ChartsPanel uses Recharts components (LineChart/Line/ReferenceLine) rather than Chart.js, so the specified charting library requirement is not met based on the diff.",
+      "evidence": [
+        "frontend/src/features/charts/ChartsPanel.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Use Framer Motion for UI animations (transitions, collapsible panels, simulation start/stop feedback).",
+      "reason": "No Framer Motion imports or usage are shown. The what-if panel uses a shadcn Collapsible, but that is not Framer Motion.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/whatIf/WhatIfPanel.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Add README documentation with setup instructions, schema docs, examples, and troubleshooting.",
+      "reason": "No README file addition/modification is included in the diff summary.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Wire app icon/favicon (derived from logo) into the UI; store assets under frontend/public/assets/generated.",
+      "reason": "The logo and hero image are referenced from /assets/generated, but there is no evidence of favicon/app icon wiring (e.g., in index.html or equivalent) in the provided diff summary, and the actual generated asset files are not shown (omitted/truncated).",
+      "evidence": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/HeroBanner.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Client-side deterministic parser usage (parsePhysicsProblemClient) instead of calling the Motoko backend parser API.",
+      "reason": "BuildRequest requires wiring the frontend to the backend parser using React Query; the diff shows a standalone client parser being called directly in the App.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Charts implemented with Recharts instead of the requested Chart.js.",
+      "reason": "BuildRequest explicitly requires Chart.js; Recharts is an unrequested substitution.",
+      "evidence": [
+        "frontend/src/features/charts/ChartsPanel.tsx"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication hooks and actor creation logic added (AuthClient/II context).",
+      "reason": "Authentication/user identity flows are not requested in the requirements (and non-goals mention no user accounts). While II is an allowed technology, the diff introduces a substantial auth layer not asked for.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/README.md",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/HeroBanner.tsx",
+    "frontend/src/content/sampleProblems.ts",
+    "frontend/src/features/charts/ChartsPanel.tsx",
+    "frontend/src/features/charts/chartMath.ts",
+    "frontend/src/features/explanations/ExplanationPanel.tsx",
+    "frontend/src/features/explanations/explanationBuilders.ts",
+    "frontend/src/features/parameters/ParameterPanel.tsx",
+    "frontend/src/features/parser/ParseResultsPanel.tsx",
+    "frontend/src/features/parser/ProblemInputPanel.tsx",
+    "frontend/src/features/parser/SamplePresets.tsx",
+    "frontend/src/features/simulations/SimulationControls.tsx",
+    "frontend/src/features/simulations/SimulationPanel.tsx",
+    "frontend/src/features/whatIf/WhatIfPanel.tsx",
+    "frontend/src/features/whatIf/whatIfPatterns.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSessionState.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/clientParser.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/simulations/newton/NewtonCanvas.tsx",
+    "frontend/src/simulations/newton/newtonMath.ts",
+    "frontend/src/simulations/projectile/ProjectileCanvas.tsx",
+    "frontend/src/simulations/projectile/projectileMath.ts",
+    "frontend/src/simulations/shared/timeCalculations.ts",
+    "frontend/src/simulations/shared/useAnimationClock.ts",
+    "frontend/src/simulations/suvat/SuvatCanvas.tsx",
+    "frontend/src/simulations/suvat/suvatMath.ts",
+    "frontend/src/types/physics.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

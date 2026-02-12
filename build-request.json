@@ -1,0 +1,287 @@
+{
+  "kind": "build_request",
+  "title": "PhysiVision AI: Physics problem parser + interactive canvas simulations with charts and explanations",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the PhysiVision AI frontend shell with a coherent, modern visual theme (distinct color palette not based on blue/purple), consistent typography, spacing, and layout across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Build a complete production-ready web application called \"PhysiVision AI\".\n\nGoal:\nCreate an AI-powered physics visualization system..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has a consistent theme (colors, type scale, spacing) applied to navigation, forms, cards, charts, and simulation canvas container",
+        "Theme is implemented using Tailwind utilities (and Shadcn components where appropriate) and is consistent across routes/views"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the core UX flow: a text area to input a natural-language physics word problem, a button to parse it into structured data, and a results panel that shows the structured JSON and detected problem type (Projectile / SUVAT / Newton).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Accepts natural language physics word problems\nExtracts structured physics data using LLM\nAutomatically generates interactive simulations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can paste/type a word problem and submit it",
+        "UI displays parsed structured JSON and the selected/detected scenario type",
+        "If parsing fails, UI shows a clear error message and retains the user’s original input"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a Motoko backend API that accepts a physics word problem string and returns structured physics JSON suitable for driving simulations, graphs, and explanations. Use a deterministic rule-based parser (no external LLM calls) that supports the specified domains (Projectile motion, SUVAT kinematics, Newton’s Laws) and returns a normalized schema.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "NLP parser that converts physics word problem into structured JSON",
+          "Physics engine module handling:\n   - Projectile motion\n   - Kinematics (SUVAT)\n   - Newton's Laws"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes an update method that accepts a text prompt and returns a structured JSON-like representation (or a Motoko record encoded to JSON)",
+        "Parser can correctly classify at least: one projectile example, one SUVAT example, and one Newton’s laws example (using the included sample problems)",
+        "Response schema is consistent across types and includes fields needed for simulation parameters (e.g., initial conditions, constants, units where available)",
+        "If the backend cannot classify/parse, it returns a structured error with reason and suggested supported formats"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Wire the frontend to the backend parser using React Query: submit the problem text, fetch the structured result, cache the latest result, and keep UI state resilient across refreshes within the session.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Extracts structured physics data using LLM",
+          "Make the project clean, modular, scalable, and hackathon-ready."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Parsing action uses React Query mutation and shows loading and error states",
+        "Last successful parse result remains visible while a new parse is running",
+        "Network/parsing errors are rendered in a user-friendly way and include details from the backend error payload"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement an interactive HTML5 Canvas simulation renderer for projectile motion using the structured JSON output: animate the trajectory, display axes/ground, and allow play/pause/reset plus scrub to time t.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "HTML5 Canvas for simulation",
+          "Automatically generates interactive simulations",
+          "Physics engine module handling:\n   - Projectile motion"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Projectile simulation renders on Canvas with a visible moving object and trajectory path",
+        "User can play/pause/reset and scrub time; rendering updates accordingly",
+        "Simulation uses parameters from parsed JSON (e.g., initial speed, angle, gravity, start height) and updates when parameters change"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement interactive simulations for SUVAT kinematics and Newton’s Laws scenarios (at minimum: 1D constant-acceleration motion for SUVAT; and a 1D block on a surface with applied force + optional friction for Newton) driven by the same normalized schema.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Physics engine module handling:\n   - Kinematics (SUVAT)\n   - Newton's Laws"
+        ]
+      },
+      "acceptanceCriteria": [
+        "SUVAT view shows 1D motion on Canvas with position indicator over time and controls for relevant parameters",
+        "Newton’s laws view shows 1D block motion on Canvas and derives acceleration from forces (including friction when provided)",
+        "Switching between scenario types changes the simulation panel appropriately without page reload"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add real-time parameter manipulation via sliders/inputs for each scenario (e.g., angle/speed/gravity for projectile; u/v/a/s/t for SUVAT; mass/force/friction coefficient for Newton), and update the simulation + computed outputs live.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Real-time slider controls",
+          "Allows real-time parameter manipulation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each scenario presents a parameter panel with sliders/number inputs",
+        "Changing a control updates the simulation immediately (or on next animation frame)",
+        "Controls show units and reasonable min/max/step defaults"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Display position, velocity, and acceleration graphs over time using Chart.js for the active scenario, synchronized with the simulation timeline and current parameter values.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Position, velocity, acceleration graphs",
+          "Chart.js"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Charts for x(t)/y(t) (when applicable), v(t), and a(t) render for the selected scenario",
+        "Charts update when parameters change and reflect the same time range as the simulation",
+        "A visible cursor/marker indicates the current simulation time on the graphs (or the UI clearly shows current t and the plotted point)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement a step-by-step equation/explanation panel in English that derives the core results for each scenario (e.g., projectile range/time of flight; SUVAT variable solving; Newton’s second law), and keep the explanation consistent with the current parameter values.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Step-by-step equation explanation",
+          "Displays graphs and step-by-step explanations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Explanation panel shows numbered steps with equations and substituted values",
+        "Displayed computed results match the simulation/graph outputs for the same parameters",
+        "When parameters change, the explanation updates accordingly"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add a “What-if” scenario input that lets the user quickly propose modifications (e.g., “increase angle to 60°” or “double the mass”) and apply them to the current parameter set; implement this as deterministic pattern-based updates (no external LLM).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "\"What-if\" scenario input"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter a short what-if statement and apply it",
+        "Supported patterns (documented in UI/help) update the correct parameter(s) and re-run simulation/graphs/explanations",
+        "If the what-if input cannot be interpreted, UI shows a clear message and does not change parameters"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Use Framer Motion to add polished UI animations for view transitions, expanding/collapsing panels (parameters, explanations), and simulation start/stop feedback without harming performance.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Framer Motion for UI animations",
+          "Clean modern UI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Key panels animate smoothly on open/close and scenario switches",
+        "Animations do not block interaction and do not cause noticeable frame drops during simulation"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Provide sample test physics problems (at least 2 per scenario type) directly in the UI as clickable presets, and also include them in project documentation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Sample test physics problems",
+          "Make the project clean, modular, scalable, and hackathon-ready."
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI includes preset buttons that populate the input box and run parsing",
+        "At least 6 presets exist (≥2 projectile, ≥2 SUVAT, ≥2 Newton)",
+        "Same samples are listed in the README with expected scenario type"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add project documentation (README) with setup instructions for the Internet Computer template, local development steps, environment/config notes, and a clear description of the structured JSON schema returned by the parser.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Deliverables:\n- Setup instructions\n- Environment variable setup\n- README.md for GitHub"
+        ]
+      },
+      "acceptanceCriteria": [
+        "README explains how to start the project locally using the existing template tooling",
+        "README documents the parser response schema with example payloads for each scenario type",
+        "README includes troubleshooting notes for common issues (e.g., canister build/deploy, frontend dev server)"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add static generated brand assets and wire them into the UI (app icon/favicon and a simple logo used in the header). Store assets under frontend/public/assets/generated and reference them directly from the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Build a complete production-ready web application called \"PhysiVision AI\".",
+          "Clean modern UI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App uses the generated logo in the header and the icon as favicon/app icon",
+        "Assets are stored in frontend/public/assets/generated and loaded as static files (not served from backend)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must be implemented in Motoko as a single-actor canister (no Node.js/Express).",
+    "Do not integrate external LLM providers (e.g., OpenAI API) in this build; implement deterministic parsing and what-if interpretation locally.",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed by the platform; compose them instead.",
+    "Do not introduce unsupported technologies (no WebSockets, no third-party auth beyond Internet Identity)."
+  ],
+  "nonGoals": [
+    "Implementing actual OpenAI/LLM-based parsing or calling OpenAI APIs",
+    "Supporting additional physics domains beyond projectile motion, SUVAT kinematics, and basic Newton’s laws scenarios",
+    "3D simulations (Three.js)",
+    "User accounts, persistence of user projects, or sharing/collaboration features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal geometric logo mark with a physics/visualization motif (physivision-logo.dim_512x512.png)",
+      "Simple app icon derived from the logo mark (physivision-icon.dim_256x256.png)",
+      "Wide hero banner illustration with abstract motion curves and grid (physivision-hero.dim_1600x600.png)"
+    ],
+    "edits": []
+  }
+}

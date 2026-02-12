@@ -1,0 +1,367 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T16:24:29.594Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 14,
+    "implemented": 13,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create the PhysiVision AI frontend shell with a coherent, modern visual theme (distinct color palette not based on blue/purple), consistent typography, spacing, and layout across all screens.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx",
+          "frontend/index.html"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Add a “What-if” scenario input that lets the user quickly propose modifications (e.g., “increase angle to 60°” or “double the mass”) and apply them to the current parameter set; implement this as deterministic pattern-based updates (no external LLM).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/whatIf/whatIfPatterns.ts",
+          "frontend/src/features/whatIf/WhatIfPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/whatIf/whatIfPatterns.ts",
+          "frontend/src/features/whatIf/WhatIfPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Use Framer Motion to add polished UI animations for view transitions, expanding/collapsing panels (parameters, explanations), and simulation start/stop feedback without harming performance.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AnimatedPanel.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/features/parameters/ParameterPanel.tsx",
+          "frontend/src/features/explanations/ExplanationPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/features/parameters/ParameterPanel.tsx",
+          "frontend/src/features/explanations/ExplanationPanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Provide sample test physics problems (at least 2 per scenario type) directly in the UI as clickable presets, and also include them in project documentation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/content/sampleProblems.ts",
+          "frontend/src/features/parser/SamplePresets.tsx",
+          "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "frontend/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/src/content/sampleProblems.ts",
+          "frontend/src/features/parser/SamplePresets.tsx",
+          "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "frontend/README.md"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add project documentation (README) with setup instructions for the Internet Computer template, local development steps, environment/config notes, and a clear description of the structured JSON schema returned by the parser.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/README.md"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Add static generated brand assets and wire them into the UI (app icon/favicon and a simple logo used in the header). Store assets under frontend/public/assets/generated and reference them directly from the frontend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/physivision-logo.dim_512x512.png",
+          "frontend/public/assets/generated/physivision-icon.dim_256x256.png",
+          "frontend/public/assets/generated/physivision-hero.dim_1600x600.png",
+          "frontend/index.html",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/HeroBanner.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/physivision-logo.dim_512x512.png",
+          "frontend/public/assets/generated/physivision-icon.dim_256x256.png",
+          "frontend/public/assets/generated/physivision-hero.dim_1600x600.png",
+          "frontend/index.html",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/HeroBanner.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement the core UX flow: a text area to input a natural-language physics word problem, a button to parse it into structured data, and a results panel that shows the structured JSON and detected problem type (Projectile / SUVAT / Newton).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "frontend/src/features/parser/ParseResultsPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "frontend/src/features/parser/ParseResultsPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Add a Motoko backend API that accepts a physics word problem string and returns structured physics JSON suitable for driving simulations, graphs, and explanations. Use a deterministic rule-based parser (no external LLM calls) that supports the specified domains (Projectile motion, SUVAT kinematics, Newton’s Laws) and returns a normalized schema.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Wire the frontend to the backend parser using React Query: submit the problem text, fetch the structured result, cache the latest result, and keep UI state resilient across refreshes within the session.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/api/backendClient.ts",
+          "frontend/src/hooks/useParsePhysicsProblem.ts",
+          "frontend/src/hooks/useSessionState.ts",
+          "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useSessionState.ts",
+          "frontend/src/features/parser/ProblemInputPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement an interactive HTML5 Canvas simulation renderer for projectile motion using the structured JSON output: animate the trajectory, display axes/ground, and allow play/pause/reset plus scrub to time t.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/simulations/shared/useAnimationClock.ts",
+          "frontend/src/simulations/projectile/projectileMath.ts",
+          "frontend/src/simulations/projectile/ProjectileCanvas.tsx",
+          "frontend/src/simulations/projectile/ProjectileControls.tsx",
+          "frontend/src/features/simulations/SimulationPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/simulations/shared/useAnimationClock.ts",
+          "frontend/src/simulations/projectile/projectileMath.ts",
+          "frontend/src/simulations/projectile/ProjectileCanvas.tsx",
+          "frontend/src/features/simulations/SimulationPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement interactive simulations for SUVAT kinematics and Newton’s Laws scenarios (at minimum: 1D constant-acceleration motion for SUVAT; and a 1D block on a surface with applied force + optional friction for Newton) driven by the same normalized schema.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/simulations/suvat/suvatMath.ts",
+          "frontend/src/simulations/suvat/SuvatCanvas.tsx",
+          "frontend/src/simulations/newton/newtonMath.ts",
+          "frontend/src/simulations/newton/NewtonCanvas.tsx",
+          "frontend/src/features/simulations/SimulationPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/simulations/suvat/suvatMath.ts",
+          "frontend/src/simulations/suvat/SuvatCanvas.tsx",
+          "frontend/src/simulations/newton/newtonMath.ts",
+          "frontend/src/simulations/newton/NewtonCanvas.tsx",
+          "frontend/src/features/simulations/SimulationPanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Add real-time parameter manipulation via sliders/inputs for each scenario (e.g., angle/speed/gravity for projectile; u/v/a/s/t for SUVAT; mass/force/friction coefficient for Newton), and update the simulation + computed outputs live.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/state/scenarioParameters.ts",
+          "frontend/src/features/parameters/ParameterPanel.tsx",
+          "frontend/src/features/parameters/parameterBindings.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/parameters/ParameterPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Display position, velocity, and acceleration graphs over time using Chart.js for the active scenario, synchronized with the simulation timeline and current parameter values.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/charts/chartMath.ts",
+          "frontend/src/features/charts/ChartsPanel.tsx",
+          "frontend/src/features/simulations/SimulationPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/charts/chartMath.ts",
+          "frontend/src/features/charts/ChartsPanel.tsx",
+          "frontend/src/features/simulations/SimulationPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement a step-by-step equation/explanation panel in English that derives the core results for each scenario (e.g., projectile range/time of flight; SUVAT variable solving; Newton’s second law), and keep the explanation consistent with the current parameter values.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/explanations/explanationBuilders.ts",
+          "frontend/src/features/explanations/ExplanationPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/explanations/explanationBuilders.ts",
+          "frontend/src/features/explanations/ExplanationPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/README.md",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/physivision-hero.dim_1600x600.png",
+    "frontend/public/assets/generated/physivision-icon.dim_256x256.png",
+    "frontend/public/assets/generated/physivision-logo.dim_512x512.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/HeroBanner.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/content/sampleProblems.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/charts/ChartsPanel.tsx",
+    "frontend/src/features/charts/chartMath.ts",
+    "frontend/src/features/explanations/ExplanationPanel.tsx",
+    "frontend/src/features/explanations/explanationBuilders.ts",
+    "frontend/src/features/parameters/ParameterPanel.tsx",
+    "frontend/src/features/parser/ParseResultsPanel.tsx",
+    "frontend/src/features/parser/ProblemInputPanel.tsx",
+    "frontend/src/features/parser/SamplePresets.tsx",
+    "frontend/src/features/simulations/SimulationControls.tsx",
+    "frontend/src/features/simulations/SimulationPanel.tsx",
+    "frontend/src/features/whatIf/WhatIfPanel.tsx",
+    "frontend/src/features/whatIf/whatIfPatterns.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSessionState.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/clientParser.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/simulations/newton/NewtonCanvas.tsx",
+    "frontend/src/simulations/newton/newtonMath.ts",
+    "frontend/src/simulations/projectile/ProjectileCanvas.tsx",
+    "frontend/src/simulations/projectile/projectileMath.ts",
+    "frontend/src/simulations/shared/timeCalculations.ts",
+    "frontend/src/simulations/shared/useAnimationClock.ts",
+    "frontend/src/simulations/suvat/SuvatCanvas.tsx",
+    "frontend/src/simulations/suvat/suvatMath.ts",
+    "frontend/src/types/physics.ts",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

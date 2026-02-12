@@ -1,0 +1,270 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-physivision-ai-frontend-shell-with-a-coherent-modern-visual-theme-distinct-color-palette-not-based-on-blue-purple-consistent-typography-spacing-and-layout-across-all-screens",
+      "featureTitle": "Create the PhysiVision AI frontend shell with a coherent, modern visual theme (distinct color palette not based on blue/purple), consistent typography, spacing, and layout across all screens.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-core-ux-flow-a-text-area-to-input-a-natural-language-physics-word-problem-a-button-to-parse-it-into-structured-data-and-a-results-panel-that-shows-the-structured-json-and-detected-problem-type-projectile-suvat-newton",
+      "featureTitle": "Implement the core UX flow: a text area to input a natural-language physics word problem, a button to parse it into structured data, and a results panel that shows the structured JSON and detected problem type (Projectile / SUVAT / Newton).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/parser/ParseResultsPanel.tsx",
+        "frontend/src/features/parser/ProblemInputPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-wire-the-frontend-to-the-backend-parser-using-react-query-submit-the-problem-text-fetch-the-structured-result-cache-the-latest-result-and-keep-ui-state-resilient-across-refreshes-within-the-session",
+      "featureTitle": "Wire the frontend to the backend parser using React Query: submit the problem text, fetch the structured result, cache the latest result, and keep UI state resilient across refreshes within the session.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/parser/ProblemInputPanel.tsx",
+        "frontend/src/hooks/useSessionState.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-interactive-html5-canvas-simulation-renderer-for-projectile-motion-using-the-structured-json-output-animate-the-trajectory-display-axes-ground-and-allow-play-pause-reset-plus-scrub-to-time-t",
+      "featureTitle": "Implement an interactive HTML5 Canvas simulation renderer for projectile motion using the structured JSON output: animate the trajectory, display axes/ground, and allow play/pause/reset plus scrub to time t.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/simulations/SimulationPanel.tsx",
+        "frontend/src/simulations/projectile/ProjectileCanvas.tsx",
+        "frontend/src/simulations/projectile/projectileMath.ts",
+        "frontend/src/simulations/shared/useAnimationClock.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-interactive-simulations-for-suvat-kinematics-and-newton-s-laws-scenarios-at-minimum-1d-constant-acceleration-motion-for-suvat-and-a-1d-block-on-a-surface-with-applied-force-optional-friction-for-newton-driven-by-the-same-normalized-schema",
+      "featureTitle": "Implement interactive simulations for SUVAT kinematics and Newton’s Laws scenarios (at minimum: 1D constant-acceleration motion for SUVAT; and a 1D block on a surface with applied force + optional friction for Newton) driven by the same normalized schema.",
+      "files": [
+        "frontend/src/features/simulations/SimulationPanel.tsx",
+        "frontend/src/simulations/newton/NewtonCanvas.tsx",
+        "frontend/src/simulations/newton/newtonMath.ts",
+        "frontend/src/simulations/suvat/SuvatCanvas.tsx",
+        "frontend/src/simulations/suvat/suvatMath.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-real-time-parameter-manipulation-via-sliders-inputs-for-each-scenario-e-g-angle-speed-gravity-for-projectile-u-v-a-s-t-for-suvat-mass-force-friction-coefficient-for-newton-and-update-the-simulation-computed-outputs-live",
+      "featureTitle": "Add real-time parameter manipulation via sliders/inputs for each scenario (e.g., angle/speed/gravity for projectile; u/v/a/s/t for SUVAT; mass/force/friction coefficient for Newton), and update the simulation + computed outputs live.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/parameters/ParameterPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-position-velocity-and-acceleration-graphs-over-time-using-chart-js-for-the-active-scenario-synchronized-with-the-simulation-timeline-and-current-parameter-values",
+      "featureTitle": "Display position, velocity, and acceleration graphs over time using Chart.js for the active scenario, synchronized with the simulation timeline and current parameter values.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/charts/ChartsPanel.tsx",
+        "frontend/src/features/charts/chartMath.ts",
+        "frontend/src/features/simulations/SimulationPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-step-by-step-equation-explanation-panel-in-english-that-derives-the-core-results-for-each-scenario-e-g-projectile-range-time-of-flight-suvat-variable-solving-newton-s-second-law-and-keep-the-explanation-consistent-with-the-current-parameter-values",
+      "featureTitle": "Implement a step-by-step equation/explanation panel in English that derives the core results for each scenario (e.g., projectile range/time of flight; SUVAT variable solving; Newton’s second law), and keep the explanation consistent with the current parameter values.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/explanations/ExplanationPanel.tsx",
+        "frontend/src/features/explanations/explanationBuilders.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-what-if-scenario-input-that-lets-the-user-quickly-propose-modifications-e-g-increase-angle-to-60-or-double-the-mass-and-apply-them-to-the-current-parameter-set-implement-this-as-deterministic-pattern-based-updates-no-external-llm",
+      "featureTitle": "Add a “What-if” scenario input that lets the user quickly propose modifications (e.g., “increase angle to 60°” or “double the mass”) and apply them to the current parameter set; implement this as deterministic pattern-based updates (no external LLM).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/whatIf/WhatIfPanel.tsx",
+        "frontend/src/features/whatIf/whatIfPatterns.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-framer-motion-to-add-polished-ui-animations-for-view-transitions-expanding-collapsing-panels-parameters-explanations-and-simulation-start-stop-feedback-without-harming-performance",
+      "featureTitle": "Use Framer Motion to add polished UI animations for view transitions, expanding/collapsing panels (parameters, explanations), and simulation start/stop feedback without harming performance.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/explanations/ExplanationPanel.tsx",
+        "frontend/src/features/parameters/ParameterPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-sample-test-physics-problems-at-least-2-per-scenario-type-directly-in-the-ui-as-clickable-presets-and-also-include-them-in-project-documentation",
+      "featureTitle": "Provide sample test physics problems (at least 2 per scenario type) directly in the UI as clickable presets, and also include them in project documentation.",
+      "files": [
+        "frontend/README.md",
+        "frontend/src/content/sampleProblems.ts",
+        "frontend/src/features/parser/ProblemInputPanel.tsx",
+        "frontend/src/features/parser/SamplePresets.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-project-documentation-readme-with-setup-instructions-for-the-internet-computer-template-local-development-steps-environment-config-notes-and-a-clear-description-of-the-structured-json-schema-returned-by-the-parser",
+      "featureTitle": "Add project documentation (README) with setup instructions for the Internet Computer template, local development steps, environment/config notes, and a clear description of the structured JSON schema returned by the parser.",
+      "files": [
+        "frontend/README.md"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-generated-brand-assets-and-wire-them-into-the-ui-app-icon-favicon-and-a-simple-logo-used-in-the-header-store-assets-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "featureTitle": "Add static generated brand assets and wire them into the UI (app icon/favicon and a simple logo used in the header). Store assets under frontend/public/assets/generated and reference them directly from the frontend.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/HeroBanner.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
